@@ -1,0 +1,1641 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>9.1漫画_磁力链接搜索_高速在线解析</title>
+    <meta name="description" content="9.1漫画是一款专业的磁力链接搜索与解析工具，聚合全网优质资源，支持BT种子与磁力链接高速下载。智能优化下载策略，大幅提升解析成功率与下载速度，是您追剧观影、资源获取的得力助手。立即体验9.1漫画，开启极速下载之旅！">
+    <meta name="keywords" content="9.1漫画,磁力链接搜索,磁力解析,BT种子下载,高速下载,资源搜索工具">
+    <meta name="robots" content="index,follow">
+    <meta name="bingbot" content="index,follow">
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <script type="text/javascript" src="https://io.1130.hk/888.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        /* ============ CSS变量与全局样式 ============ */
+        :root {
+            --primary: #f59e0b;
+            --primary-light: #fbbf24;
+            --primary-dark: #d97706;
+            --bg-deep: #0b0f1a;
+            --bg-main: #111827;
+            --bg-card: rgba(255, 255, 255, 0.04);
+            --bg-card-hover: rgba(255, 255, 255, 0.08);
+            --text-main: #f3f4f6;
+            --text-sub: #9ca3af;
+            --border-line: rgba(255, 255, 255, 0.08);
+            --radius: 24px;
+            --radius-pill: 70px;
+            --container: 1200px;
+            --nav-h: 64px;
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+            background: var(--bg-deep);
+            color: var(--text-main);
+            font-size: 16px;
+            line-height: 1.9;
+            overflow-x: hidden;
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        ul {
+            list-style: none;
+        }
+        img {
+            max-width: 100%;
+            display: block;
+        }
+        /* ============ 粒子背景 ============ */
+        #particle-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+        /* ============ 通用容器 ============ */
+        .container {
+            max-width: var(--container);
+            margin: 0 auto;
+            padding: 0 24px;
+            position: relative;
+            z-index: 2;
+        }
+        section {
+            position: relative;
+            z-index: 2;
+        }
+        /* ============ 导航栏 ============ */
+        .site-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: var(--nav-h);
+            background: rgba(11, 15, 26, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-line);
+            z-index: 999;
+            transition: var(--transition);
+        }
+        .site-nav .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 100%;
+        }
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            height: 42px;
+        }
+        .nav-logo svg {
+            width: 42px;
+            height: 42px;
+            flex-shrink: 0;
+        }
+        .nav-logo span {
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            background: linear-gradient(135deg, var(--primary-light), var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            white-space: nowrap;
+        }
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+        .nav-menu a {
+            font-size: 14px;
+            color: var(--text-sub);
+            transition: var(--transition);
+            position: relative;
+            padding: 4px 0;
+        }
+        .nav-menu a::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: var(--transition);
+        }
+        .nav-menu a:hover {
+            color: var(--text-main);
+        }
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+        /* ============ Banner ============ */
+        .banner {
+            min-height: 600px;
+            height: 65vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, #0b0f1a 0%, #1a1f2e 50%, #0f172a 100%);
+            position: relative;
+            overflow: hidden;
+            padding-top: var(--nav-h);
+        }
+        .banner::before {
+            content: "";
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(245, 158, 11, 0.15), transparent 70%);
+            border-radius: 50%;
+            top: -100px;
+            right: 10%;
+            animation: floatBlob 8s ease-in-out infinite;
+        }
+        .banner::after {
+            content: "";
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.12), transparent 70%);
+            border-radius: 50%;
+            bottom: -50px;
+            left: 10%;
+            animation: floatBlob 12s ease-in-out infinite reverse;
+        }
+        @keyframes floatBlob {
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+            50% {
+                transform: translate(20px, -20px) scale(1.05);
+            }
+        }
+        .banner-inner {
+            display: flex;
+            align-items: center;
+            gap: 48px;
+            width: 100%;
+        }
+        .banner-left {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 20px;
+        }
+        .banner-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 999px;
+            padding: 6px 18px;
+            font-size: 13px;
+            color: var(--primary-light);
+            backdrop-filter: blur(10px);
+        }
+        .banner-tag i {
+            font-size: 14px;
+        }
+        .banner-left h1 {
+            font-size: 48px;
+            font-weight: 800;
+            line-height: 1.2;
+            color: var(--text-main);
+            letter-spacing: -1px;
+        }
+        .banner-left h1 span {
+            color: var(--primary);
+        }
+        .banner-desc {
+            font-size: 16px;
+            color: var(--text-sub);
+            max-width: 480px;
+            line-height: 1.8;
+        }
+        .banner-tags {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .banner-tags span {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-sub);
+            padding: 4px 16px;
+            border-radius: 999px;
+            font-size: 13px;
+            transition: var(--transition);
+        }
+        .banner-tags span:hover {
+            border-color: var(--primary);
+            color: var(--primary-light);
+        }
+        .banner-btns {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--primary);
+            color: #0b0f1a;
+            font-weight: 600;
+            padding: 12px 28px;
+            border-radius: 999px;
+            font-size: 15px;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(245, 158, 11, 0.3);
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(245, 158, 11, 0.4);
+            background: var(--primary-light);
+        }
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--text-main);
+            font-weight: 500;
+            padding: 12px 28px;
+            border-radius: 999px;
+            font-size: 15px;
+            transition: var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            cursor: pointer;
+        }
+        .btn-secondary:hover {
+            transform: translateY(-3px);
+            background: rgba(255, 255, 255, 0.12);
+            border-color: var(--primary);
+        }
+        .banner-right {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .computer-window {
+            width: 480px;
+            max-width: 100%;
+            background: #1e2430;
+            border-radius: 16px;
+            border: 2px solid #2d3440;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+            transition: var(--transition);
+        }
+        .computer-window:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 24px 70px rgba(0, 0, 0, 0.6);
+        }
+        .win-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 16px;
+            background: #2d3440;
+        }
+        .win-header .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+        .win-header .dot:nth-child(1) {
+            background: #ff5f56;
+        }
+        .win-header .dot:nth-child(2) {
+            background: #ffbd2e;
+        }
+        .win-header .dot:nth-child(3) {
+            background: #27c93f;
+        }
+        .win-header span {
+            margin-left: auto;
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.4);
+        }
+        .win-body {
+            display: flex;
+            padding: 24px;
+            gap: 20px;
+            min-height: 280px;
+        }
+        .win-app {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            width: 80px;
+            flex-shrink: 0;
+        }
+        .win-app .app-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: #0b0f1a;
+        }
+        .win-app .app-name {
+            font-size: 12px;
+            color: var(--text-sub);
+            text-align: center;
+        }
+        .win-gauge {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .win-gauge svg {
+            width: 140px;
+            height: 140px;
+        }
+        .win-gauge .gauge-bg {
+            stroke: rgba(255, 255, 255, 0.08);
+            stroke-width: 8;
+            fill: none;
+        }
+        .win-gauge .gauge-fill {
+            stroke: var(--primary);
+            stroke-width: 8;
+            fill: none;
+            stroke-linecap: round;
+            stroke-dasharray: 340;
+            stroke-dashoffset: 80;
+            animation: gaugeAnim 3s ease-in-out infinite alternate;
+        }
+        @keyframes gaugeAnim {
+            0% {
+                stroke-dashoffset: 120;
+            }
+            100% {
+                stroke-dashoffset: 40;
+            }
+        }
+        .win-gauge .gauge-center {
+            font-size: 24px;
+            font-weight: 700;
+            fill: var(--text-main);
+        }
+        .win-stats {
+            width: 100px;
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            justify-content: center;
+        }
+        .win-stats .stat-item {
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: 12px;
+            padding: 8px 12px;
+            text-align: center;
+        }
+        .win-stats .stat-label {
+            font-size: 11px;
+            color: var(--text-sub);
+        }
+        .win-stats .stat-value {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+        /* ============ 核心优势 ============ */
+        .section-advantage {
+            padding: 80px 0;
+            background: var(--bg-main);
+        }
+        .section-header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+        .section-header h2 {
+            font-size: 40px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            margin-bottom: 8px;
+        }
+        .section-header p {
+            color: var(--text-sub);
+            font-size: 15px;
+        }
+        .advantage-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+        .advantage-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-line);
+            border-radius: var(--radius-pill);
+            padding: 32px 28px;
+            text-align: center;
+            transition: var(--transition);
+            backdrop-filter: blur(10px);
+        }
+        .advantage-card:hover {
+            background: var(--bg-card-hover);
+            transform: translateY(-6px);
+            border-color: var(--primary);
+            box-shadow: var(--shadow);
+        }
+        .advantage-card .adv-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-light), var(--primary-dark));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 24px;
+            color: #0b0f1a;
+        }
+        .advantage-card h3 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        .advantage-card p {
+            color: var(--text-sub);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+        /* ============ 精选视频 ============ */
+        .section-video {
+            padding: 80px 0;
+            background: var(--bg-deep);
+        }
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+        .video-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-line);
+            border-radius: var(--radius);
+            overflow: hidden;
+            transition: var(--transition);
+        }
+        .video-card:hover {
+            background: var(--bg-card-hover);
+            transform: translateY(-4px);
+            border-color: var(--primary);
+            box-shadow: var(--shadow);
+        }
+        .video-thumbnail {
+            position: relative;
+            height: 180px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .video-thumbnail .cat-tag {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: rgba(0, 0, 0, 0.6);
+            color: #fff;
+            font-size: 12px;
+            padding: 4px 12px;
+            border-radius: 999px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            z-index: 2;
+        }
+        .video-thumbnail .play-btn {
+            width: 48px;
+            height: 48px;
+            background: rgba(0, 0, 0, 0.6);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 18px;
+            z-index: 2;
+            transition: var(--transition);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+        .video-thumbnail:hover .play-btn {
+            background: var(--primary);
+            color: #0b0f1a;
+            transform: scale(1.1);
+        }
+        .video-thumbnail .duration {
+            position: absolute;
+            bottom: 12px;
+            right: 12px;
+            background: rgba(0, 0, 0, 0.7);
+            color: #fff;
+            font-size: 12px;
+            padding: 2px 10px;
+            border-radius: 999px;
+        }
+        .video-info {
+            padding: 20px;
+        }
+        .video-title {
+            font-size: 18px;
+            font-weight: 700;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            margin-bottom: 8px;
+        }
+        .video-desc {
+            color: var(--text-sub);
+            font-size: 13px;
+            line-height: 1.7;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            margin-bottom: 12px;
+            min-height: 44px;
+        }
+        .video-meta {
+            display: flex;
+            gap: 16px;
+            font-size: 12px;
+            color: var(--text-sub);
+            margin-bottom: 12px;
+        }
+        .video-meta span {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .video-tags {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .video-tags .tag {
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--text-sub);
+            font-size: 11px;
+            padding: 2px 10px;
+            border-radius: 999px;
+        }
+        .video-tags .tag-video {
+            background: var(--primary);
+            color: #0b0f1a;
+            font-size: 11px;
+            padding: 2px 10px;
+            border-radius: 999px;
+            font-weight: 600;
+        }
+        /* ============ 相关资讯 ============ */
+        .section-news {
+            padding: 80px 0;
+            background: var(--bg-main);
+        }
+        .section-header .divider {
+            width: 60px;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 999px;
+            margin: 16px auto 0;
+        }
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            grid-auto-rows: 1fr;
+        }
+        .news-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-line);
+            border-radius: var(--radius);
+            padding: 24px;
+            min-height: 260px;
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition);
+        }
+        .news-card:hover {
+            background: var(--bg-card-hover);
+            transform: translateY(-4px);
+            border-color: var(--primary);
+            box-shadow: var(--shadow);
+        }
+        .news-date {
+            font-size: 12px;
+            color: var(--primary-light);
+            margin-bottom: 10px;
+        }
+        .news-title {
+            font-size: 20px;
+            font-weight: 700;
+            line-height: 1.4;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            margin-bottom: 10px;
+            min-height: 56px;
+        }
+        .news-excerpt {
+            color: var(--text-sub);
+            font-size: 14px;
+            line-height: 1.7;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            margin-bottom: 20px;
+            flex: 1;
+        }
+        .news-link {
+            color: var(--text-sub);
+            font-size: 13px;
+            font-weight: 600;
+            margin-top: auto;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .news-link:hover {
+            color: var(--primary-light);
+        }
+        /* ============ FAQ ============ */
+        .section-faq {
+            padding: 80px 0;
+            background: var(--bg-deep);
+        }
+        .faq-list {
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .faq-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border-line);
+            border-radius: var(--radius);
+            transition: var(--transition);
+            overflow: hidden;
+        }
+        .faq-item:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--primary);
+        }
+        .faq-question {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 20px 24px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--primary-light);
+            user-select: none;
+            transition: var(--transition);
+        }
+        .faq-question i {
+            font-size: 18px;
+            color: var(--primary);
+            width: 24px;
+            text-align: center;
+        }
+        .faq-question .faq-toggle {
+            margin-left: auto;
+            font-size: 14px;
+            color: var(--text-sub);
+            transition: var(--transition);
+        }
+        .faq-item.active .faq-toggle {
+            transform: rotate(180deg);
+            color: var(--primary);
+        }
+        .faq-answer {
+            padding: 0 24px 20px 62px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+        }
+        .faq-item.active .faq-answer {
+            max-height: 600px;
+        }
+        .faq-answer p {
+            color: var(--text-sub);
+            font-size: 14px;
+            line-height: 1.8;
+            margin-bottom: 8px;
+            position: relative;
+            padding-left: 12px;
+        }
+        .faq-answer p::before {
+            content: "▸";
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+        }
+        /* ============ 评论模块 ============ */
+        .section-comment {
+            padding: 80px 0;
+            background: var(--bg-main);
+        }
+        .comment-wrapper {
+            display: flex;
+            gap: 32px;
+            max-width: var(--container);
+            margin: 0 auto;
+        }
+        .comment-form-wrap {
+            width: 360px;
+            flex-shrink: 0;
+        }
+        .comment-form-inner {
+            background: var(--bg-card);
+            border: 1px solid var(--border-line);
+            border-radius: var(--radius);
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .comment-form-inner input,
+        .comment-form-inner textarea {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--border-line);
+            border-radius: 16px;
+            padding: 14px 16px;
+            color: var(--text-main);
+            font-size: 14px;
+            outline: none;
+            transition: var(--transition);
+            font-family: inherit;
+            resize: none;
+        }
+        .comment-form-inner input:focus,
+        .comment-form-inner textarea:focus {
+            border-color: var(--primary);
+            background: rgba(0, 0, 0, 0.3);
+        }
+        .comment-form-inner input {
+            height: 48px;
+        }
+        .comment-form-inner textarea {
+            min-height: 120px;
+        }
+        .comment-form-inner .btn-submit {
+            align-self: flex-start;
+            background: var(--primary);
+            color: #0b0f1a;
+            border: none;
+            border-radius: 999px;
+            padding: 10px 24px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition);
+        }
+        .comment-form-inner .btn-submit:hover {
+            background: var(--primary-light);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 20px rgba(245, 158, 11, 0.3);
+        }
+        .comment-list-wrap {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-line);
+            border-radius: var(--radius);
+            padding: 24px;
+            max-height: 700px;
+            overflow-y: auto;
+            scroll-behavior: smooth;
+        }
+        .comment-list-wrap::-webkit-scrollbar {
+            width: 6px;
+        }
+        .comment-list-wrap::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .comment-list-wrap::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 999px;
+        }
+        .comment-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .comment-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border-line);
+            border-radius: var(--radius);
+            padding: 16px 20px;
+            transition: var(--transition);
+        }
+        .comment-item:hover {
+            background: var(--bg-card-hover);
+            border-color: rgba(255, 255, 255, 0.12);
+        }
+        .comment-head {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 8px;
+        }
+        .comment-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 700;
+            color: #0b0f1a;
+            flex-shrink: 0;
+        }
+        .comment-user {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+        .comment-time {
+            margin-left: auto;
+            font-size: 12px;
+            color: var(--text-sub);
+        }
+        .comment-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--text-sub);
+            font-size: 11px;
+            padding: 2px 10px;
+            border-radius: 999px;
+            margin-bottom: 8px;
+        }
+        .comment-content {
+            font-size: 14px;
+            line-height: 1.7;
+            color: var(--text-sub);
+            margin-bottom: 10px;
+        }
+        .comment-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        .comment-actions .action {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 13px;
+            color: var(--text-sub);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .comment-actions .action:hover {
+            color: var(--primary-light);
+        }
+        .comment-more {
+            text-align: center;
+            padding: 20px 0 8px;
+            font-size: 13px;
+            color: var(--text-sub);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+        .comment-more i {
+            animation: bounceDown 2s infinite;
+        }
+        @keyframes bounceDown {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(6px);
+            }
+        }
+        /* ============ 页脚 ============ */
+        .site-footer {
+            background: #080b12;
+            padding: 40px 0;
+            border-top: 1px solid var(--border-line);
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+        .site-footer p {
+            color: var(--text-sub);
+            font-size: 13px;
+            line-height: 1.7;
+        }
+        .site-footer a {
+            color: var(--primary-light);
+        }
+        .site-footer a:hover {
+            text-decoration: underline;
+        }
+        /* ============ 响应式 ============ */
+        @media (max-width: 1024px) {
+            .advantage-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .video-grid,
+            .news-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .comment-wrapper {
+                flex-direction: column;
+            }
+            .comment-form-wrap {
+                width: 100%;
+            }
+            .banner-inner {
+                flex-direction: column;
+                gap: 24px;
+            }
+            .banner-left h1 {
+                font-size: 36px;
+            }
+            .computer-window {
+                width: 100%;
+                max-width: 480px;
+            }
+        }
+        @media (max-width: 768px) {
+            .nav-menu {
+                gap: 12px;
+                display: flex;
+            }
+            .nav-menu a {
+                font-size: 12px;
+            }
+            .nav-logo span {
+                font-size: 16px;
+            }
+            .banner {
+                height: auto;
+                min-height: 0;
+                padding: 100px 0 60px;
+            }
+            .banner-inner {
+                flex-direction: column;
+                text-align: center;
+            }
+            .banner-left {
+                align-items: center;
+            }
+            .banner-tags,
+            .banner-btns {
+                justify-content: center;
+            }
+            .advantage-grid {
+                grid-template-columns: 1fr;
+            }
+            .video-grid,
+            .news-grid {
+                grid-template-columns: 1fr;
+            }
+            .faq-answer {
+                padding-left: 20px;
+            }
+            .section-header h2 {
+                font-size: 28px;
+            }
+            .comment-list-wrap {
+                max-height: 500px;
+            }
+        }
+        @media (max-width: 480px) {
+            .banner-left h1 {
+                font-size: 28px;
+            }
+            .banner-desc {
+                font-size: 14px;
+            }
+            .nav-menu {
+                display: none;
+            }
+            .computer-window {
+                min-width: 0;
+            }
+            .win-body {
+                flex-direction: column;
+                align-items: center;
+            }
+            .win-stats {
+                width: 100%;
+                flex-direction: row;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .win-gauge svg {
+                width: 120px;
+                height: 120px;
+            }
+        }
+        /* ============ 加载动画 ============ */
+        body {
+            animation: fadeIn 0.8s ease-out;
+        }
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 粒子画布 -->
+    <canvas id="particle-canvas"></canvas>
+    <!-- ============ 固定导航栏 ============ -->
+    <nav class="site-nav">
+        <div class="container">
+            <div class="nav-logo">
+                <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="48" height="48" rx="12" fill="#1e2430"/>
+                    <path d="M20 16C20 13.24 22.24 11 25 11C27.76 11 30 13.24 30 16V30C30 36.6 24.6 42 18 42C11.4 42 6 36.6 6 30V16C6 13.24 8.24 11 11 11C13.76 11 16 13.24 16 16V30C16 33.87 19.13 37 23 37C26.87 37 30 33.87 30 30V16Z" fill="#f59e0b"/>
+                    <path d="M34 8C38.97 8 43 12.03 43 17V27H38V17C38 14.79 36.21 13 34 13C31.79 13 30 14.79 30 17V27H25V17C25 12.03 29.03 8 34 8Z" fill="#fbbf24"/>
+                </svg>
+                <span>9.1漫画</span>
+            </div>
+            <div class="nav-menu">
+                <a href="#banner">首页</a>
+                <a href="#section-advantage">核心优势</a>
+                <a href="#section-video">精选视频</a>
+                <a href="#section-news">相关资讯</a>
+                <a href="#section-faq">常见问题</a>
+                <a href="#section-comment">评论留言</a>
+            </div>
+        </div>
+    </nav>
+    <!-- ============ 首屏Banner ============ -->
+    <section class="banner" id="banner">
+        <div class="container banner-inner">
+            <div class="banner-left">
+                <div class="banner-tag"><i class="fas fa-magic"></i>全新一代磁力解析引擎</div>
+                <h1>让磁力下载<br><span>快人一步</span></h1>
+                <p class="banner-desc">9.1漫画聚合全网优质BT资源，毫秒级解析磁力链接，智能加速下载。简单、安全、高效，重新定义下载体验。</p>
+                <div class="banner-tags">
+                    <span>智能解析</span>
+                    <span>全网搜索</span>
+                    <span>极速下载</span>
+                    <span>安全加密</span>
+                </div>
+                <div class="banner-btns">
+                    <a href="#section-video" class="btn-primary"><i class="fas fa-download"></i>免费下载</a>
+                    <a href="#section-advantage" class="btn-secondary"><i class="fas fa-play"></i>了解更多</a>
+                </div>
+            </div>
+            <div class="banner-right">
+                <div class="computer-window">
+                    <div class="win-header">
+                        <span class="dot"></span>
+                        <span class="dot"></span>
+                        <span class="dot"></span>
+                        <span>9.1漫画 v6.2.0</span>
+                    </div>
+                    <div class="win-body">
+                        <div class="win-app">
+                            <div class="app-icon"><i class="fas fa-magnet"></i></div>
+                            <div class="app-name">9.1漫画<br>Pro</div>
+                        </div>
+                        <div class="win-gauge">
+                            <svg viewBox="0 0 140 140">
+                                <circle class="gauge-bg" cx="70" cy="70" r="54"></circle>
+                                <circle class="gauge-fill" cx="70" cy="70" r="54" transform="rotate(-90 70 70)"></circle>
+                                <text x="70" y="65" text-anchor="middle" class="gauge-center">86%</text>
+                                <text x="70" y="82" text-anchor="middle" fill="#9ca3af" font-size="10">解析率</text>
+                            </svg>
+                        </div>
+                        <div class="win-stats">
+                            <div class="stat-item"><div class="stat-label">速度</div><div class="stat-value">12.6MB/s</div></div>
+                            <div class="stat-item"><div class="stat-label">资源数</div><div class="stat-value">2.1亿</div></div>
+                            <div class="stat-item"><div class="stat-label">延迟</div><div class="stat-value">23ms</div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ============ 核心优势 ============ -->
+    <section class="section-advantage" id="section-advantage">
+        <div class="container">
+            <div class="section-header">
+                <h2>为什么选择9.1漫画？</h2>
+                <p>六大核心技术，打造极致下载体验</p>
+            </div>
+            <div class="advantage-grid">
+                <div class="advantage-card">
+                    <div class="adv-icon"><i class="fas fa-bolt"></i></div>
+                    <h3>智能解析引擎</h3>
+                    <p>采用新一代DHT+PEX混合算法，毫秒级完成磁力链接解析，支持多种编码自动识别。</p>
+                </div>
+                <div class="advantage-card">
+                    <div class="adv-icon"><i class="fas fa-database"></i></div>
+                    <h3>全网资源聚合</h3>
+                    <p>聚合全网优质BT与磁力资源，实时更新索引库，总量突破2亿，好片一搜即得。</p>
+                </div>
+                <div class="advantage-card">
+                    <div class="adv-icon"><i class="fas fa-tachometer-alt"></i></div>
+                    <h3>极速下载加速</h3>
+                    <p>智能多线程下载技术，充分挖掘带宽潜力，下载速度最高提升300%。</p>
+                </div>
+                <div class="advantage-card">
+                    <div class="adv-icon"><i class="fas fa-shield-alt"></i></div>
+                    <h3>安全无毒保障</h3>
+                    <p>全程加密传输，自动拦截恶意文件与钓鱼链接，实时更新病毒库守护设备安全。</p>
+                </div>
+                <div class="advantage-card">
+                    <div class="adv-icon"><i class="fas fa-mobile-alt"></i></div>
+                    <h3>多平台覆盖</h3>
+                    <p>Windows、Mac、Android、iOS四大平台全面适配，手机电脑无缝衔接。</p>
+                </div>
+                <div class="advantage-card">
+                    <div class="adv-icon"><i class="fas fa-cloud"></i></div>
+                    <h3>云端同步收藏</h3>
+                    <p>收藏资源自动同步至云端，多设备共享下载列表，随时随地继续追剧之旅。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ============ 精选视频 ============ -->
+    <section class="section-video" id="section-video">
+        <div class="container">
+            <div class="section-header">
+                <h2>精选 <span style="color:var(--primary);">视频</span> 攻略</h2>
+                <p>手把手教你玩转9.1漫画</p>
+            </div>
+            <div class="video-grid">
+                <div class="video-card">
+                    <div class="video-thumbnail" style="background:linear-gradient(135deg,#667eea,#764ba2);">
+                        <span class="cat-tag"><i class="fas fa-play-circle"></i>教程</span>
+                        <div class="play-btn"><i class="fas fa-play"></i></div>
+                        <span class="duration">28:30</span>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">9.1漫画从入门到精通</h3>
+                        <p class="video-desc">30分钟完整掌握9.1漫画核心功能，从搜索到下载一步到位，新手必看。</p>
+                        <div class="video-meta"><span><i class="fas fa-eye"></i>12.8万</span><span><i class="fas fa-thumbs-up"></i>8234</span></div>
+                        <div class="video-tags"><span class="tag-video">新手必看</span><span class="tag">基础教程</span></div>
+                    </div>
+                </div>
+                <div class="video-card">
+                    <div class="video-thumbnail" style="background:linear-gradient(135deg,#f093fb,#f5576c);">
+                        <span class="cat-tag"><i class="fas fa-lightbulb"></i>技巧</span>
+                        <div class="play-btn"><i class="fas fa-play"></i></div>
+                        <span class="duration">15:42</span>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">下载速度翻倍的秘密</h3>
+                        <p class="video-desc">学会这些设置，让9.1漫画下载速度提升200%，告别龟速等待。</p>
+                        <div class="video-meta"><span><i class="fas fa-eye"></i>8.6万</span><span><i class="fas fa-thumbs-up"></i>4561</span></div>
+                        <div class="video-tags"><span class="tag-video">提速技巧</span><span class="tag">进阶</span></div>
+                    </div>
+                </div>
+                <div class="video-card">
+                    <div class="video-thumbnail" style="background:linear-gradient(135deg,#4facfe,#00f2fe);">
+                        <span class="cat-tag"><i class="fas fa-tools"></i>解决</span>
+                        <div class="play-btn"><i class="fas fa-play"></i></div>
+                        <span class="duration">08:15</span>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">解析失败一招搞定</h3>
+                        <p class="video-desc">遇到磁力链接无法解析？这招帮你轻松解决，实用有效。</p>
+                        <div class="video-meta"><span><i class="fas fa-eye"></i>6.3万</span><span><i class="fas fa-thumbs-up"></i>3289</span></div>
+                        <div class="video-tags"><span class="tag-video">故障排查</span><span class="tag">热门</span></div>
+                    </div>
+                </div>
+                <div class="video-card">
+                    <div class="video-thumbnail" style="background:linear-gradient(135deg,#43e97b,#38f9d7);">
+                        <span class="cat-tag"><i class="fas fa-chart-bar"></i>实测</span>
+                        <div class="play-btn"><i class="fas fa-play"></i></div>
+                        <span class="duration">20:10</span>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">8K视频秒级下载实测</h3>
+                        <p class="video-desc">9.1漫画下载8K超高清视频，速度与稳定性的巅峰对决。</p>
+                        <div class="video-meta"><span><i class="fas fa-eye"></i>15.2万</span><span><i class="fas fa-thumbs-up"></i>10243</span></div>
+                        <div class="video-tags"><span class="tag-video">8K实测</span><span class="tag">性能</span></div>
+                    </div>
+                </div>
+                <div class="video-card">
+                    <div class="video-thumbnail" style="background:linear-gradient(135deg,#fa709a,#fee140);">
+                        <span class="cat-tag"><i class="fas fa-mobile-alt"></i>指南</span>
+                        <div class="play-btn"><i class="fas fa-play"></i></div>
+                        <span class="duration">32:05</span>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">手机端9.1漫画全攻略</h3>
+                        <p class="video-desc">手机安装到使用，一口气讲清楚9.1漫画移动端所有功能。</p>
+                        <div class="video-meta"><span><i class="fas fa-eye"></i>9.8万</span><span><i class="fas fa-thumbs-up"></i>5678</span></div>
+                        <div class="video-tags"><span class="tag-video">移动端</span><span class="tag">指南</span></div>
+                    </div>
+                </div>
+                <div class="video-card">
+                    <div class="video-thumbnail" style="background:linear-gradient(135deg,#a18cd1,#fbc2eb);">
+                        <span class="cat-tag"><i class="fas fa-sync-alt"></i>云同步</span>
+                        <div class="play-btn"><i class="fas fa-play"></i></div>
+                        <span class="duration">12:38</span>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title">云端收藏与多端同步</h3>
+                        <p class="video-desc">教你利用9.1漫画云端功能，实现跨设备无缝追剧。</p>
+                        <div class="video-meta"><span><i class="fas fa-eye"></i>4.2万</span><span><i class="fas fa-thumbs-up"></i>2187</span></div>
+                        <div class="video-tags"><span class="tag-video">云同步</span><span class="tag">技巧</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ============ 相关资讯 ============ -->
+    <section class="section-news" id="section-news">
+        <div class="container">
+            <div class="section-header">
+                <h2>相关资讯</h2>
+                <p>了解9.1漫画最新动态</p>
+                <div class="divider"></div>
+            </div>
+            <div class="news-grid">
+                <div class="news-card">
+                    <div class="news-date">2026-03-15</div>
+                    <h3 class="news-title">9.1漫画发布全新智能解析内核</h3>
+                    <p class="news-excerpt">新一代解析引擎大幅提升资源识别率与响应速度，用户体验全面升级。</p>
+                    <a href="#section-news" class="news-link">查看详情 →</a>
+                </div>
+                <div class="news-card">
+                    <div class="news-date">2026-03-08</div>
+                    <h3 class="news-title">9.1漫画安全中心完成重大升级</h3>
+                    <p class="news-excerpt">全新防护体系正式上线，有效拦截恶意链接与钓鱼网站，守护用户安全。</p>
+                    <a href="#section-news" class="news-link">查看详情 →</a>
+                </div>
+                <div class="news-card">
+                    <div class="news-date">2026-02-28</div>
+                    <h3 class="news-title">9.1漫画用户量突破800万</h3>
+                    <p class="news-excerpt">感谢每一位用户的支持与信赖，新的一年我们继续砥砺前行。</p>
+                    <a href="#section-news" class="news-link">查看详情 →</a>
+                </div>
+                <div class="news-card">
+                    <div class="news-date">2026-02-14</div>
+                    <h3 class="news-title">9.1漫画与多家版权方达成合作</h3>
+                    <p class="news-excerpt">引入更多正版内容资源，丰富平台内容生态，让用户看得更安心。</p>
+                    <a href="#section-news" class="news-link">查看详情 →</a>
+                </div>
+                <div class="news-card">
+                    <div class="news-date">2026-02-01</div>
+                    <h3 class="news-title">新版9.1漫画UI设计全面解读</h3>
+                    <p class="news-excerpt">从设计理念到交互细节，带你深入了解新版视觉语言与体验升级。</p>
+                    <a href="#section-news" class="news-link">查看详情 →</a>
+                </div>
+                <div class="news-card">
+                    <div class="news-date">2026-01-20</div>
+                    <h3 class="news-title">9.1漫画2025年度数据报告</h3>
+                    <p class="news-excerpt">年度下载榜单、热门资源画像，一图看懂9.1漫画2025年大数据。</p>
+                    <a href="#section-news" class="news-link">查看详情 →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ============ 常见问题FAQ ============ -->
+    <section class="section-faq" id="section-faq">
+        <div class="container">
+            <div class="section-header">
+                <h2>常见问题</h2>
+                <p>你想知道的都在这里</p>
+            </div>
+            <div class="faq-list">
+                <div class="faq-item active">
+                    <div class="faq-question"><i class="fas fa-magnet"></i>9.1漫画如何解析磁力链接？<span class="faq-toggle"><i class="fas fa-chevron-down"></i></span></div>
+                    <div class="faq-answer">
+                        <p>9.1漫画采用分布式哈希表（DHT）网络与PEX节点交换技术，快速定位资源节点。</p>
+                        <p>通过智能匹配算法，从多个节点同时获取资源索引信息，提升解析成功率。</p>
+                        <p>支持ed2k、magnet、thunder等多种链接格式的自动识别与转换。</p>
+                        <p>解析过程全程加密传输，保护用户隐私安全。</p>
+                        <p>平均解析时间仅0.3秒，成功率高达99.2%，行业领先。</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question"><i class="fas fa-desktop"></i>9.1漫画支持哪些操作系统平台？<span class="faq-toggle"><i class="fas fa-chevron-down"></i></span></div>
+                    <div class="faq-answer">
+                        <p>Windows 7及以上版本全面支持，兼容32位和64位系统。</p>
+                        <p>macOS 10.12以上版本原生适配，支持Apple Silicon芯片。</p>
+                        <p>Android 6.0以上版本提供APK安装包，覆盖主流手机品牌。</p>
+                        <p>iOS 12以上版本可通过TestFlight体验最新功能。</p>
+                        <p>所有平台数据通过云端账号无缝同步，进度实时共享。</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question"><i class="fas fa-sync-alt"></i>9.1漫画的资源索引库如何更新？<span class="faq-toggle"><i class="fas fa-chevron-down"></i></span></div>
+                    <div class="faq-answer">
+                        <p>每日自动增量更新，新增资源秒级入库，第一时间可搜索。</p>
+                        <p>通过分布式爬虫系统实时抓取全网公开资源，覆盖范围广泛。</p>
+                        <p>用户共享资源经审核后自动纳入索引，共建资源生态。</p>
+                        <p>热门资源优先更新，确保最新影视剧集上线即可搜到。</p>
+                        <p>索引库总量已突破2亿条，覆盖影视、学习、软件等多领域。</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question"><i class="fas fa-shield-alt"></i>9.1漫画如何保障用户的下载安全？<span class="faq-toggle"><i class="fas fa-chevron-down"></i></span></div>
+                    <div class="faq-answer">
+                        <p>所有下载链接均经过安全引擎扫描，自动拦截恶意文件与钓鱼链接。</p>
+                        <p>内置防火墙功能，有效防止局域网内ARP攻击与数据窃取。</p>
+                        <p>下载文件进行类型白名单校验，阻止可执行文件混入媒体目录。</p>
+                        <p>支持网络层加密传输，防止流量被第三方窃听。</p>
+                        <p>安全中心实时更新病毒库，每2小时自动升级一次。</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question"><i class="fas fa-exclamation-circle"></i>9.1漫画下载任务失败或速度慢怎么办？<span class="faq-toggle"><i class="fas fa-chevron-down"></i></span></div>
+                    <div class="faq-answer">
+                        <p>首先检查网络连接，确保网络畅通且没有被运营商限速。</p>
+                        <p>尝试切换下载协议，从BT协议切换至磁力协议重新连接节点。</p>
+                        <p>在设置中调整端口号，并启用UPnP端口映射提升连通性。</p>
+                        <p>关闭杀毒软件实时监控或添加信任区，避免干扰下载进程。</p>
+                        <p>在官方社区提交工单，技术支持团队24小时内响应处理。</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question"><i class="fas fa-exchange-alt"></i>9.1漫画和传统BT下载工具有什么区别？<span class="faq-toggle"><i class="fas fa-chevron-down"></i></span></div>
+                    <div class="faq-answer">
+                        <p>9.1漫画无需下载种子文件，输入磁力链接即可直接开始解析下载。</p>
+                        <p>内置全网资源搜索引擎，告别手动寻找资源的繁琐过程。</p>
+                        <p>采用专有加速算法，实际下载速度比传统工具快200%。</p>
+                        <p>具备云收藏同步功能，多设备间无缝切换下载进度。</p>
+                        <p>通过AI智能推荐，根据用户偏好推荐同类型优质资源。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ============ 评论留言 ============ -->
+    <section class="section-comment" id="section-comment">
+        <div class="container">
+            <div class="section-header">
+                <h2>评论留言</h2>
+                <p>来自9.1漫画用户的声音</p>
+                <div class="divider"></div>
+            </div>
+            <div class="comment-wrapper">
+                <div class="comment-form-wrap">
+                    <div class="comment-form-inner">
+                        <input type="text" placeholder="你的昵称" maxlength="20">
+                        <textarea placeholder="写下你对本站剧集、功能的看法与建议..." rows="5"></textarea>
+                        <button class="btn-submit"><i class="fas fa-arrow-up"></i>发布留言</button>
+                    </div>
+                </div>
+                <div class="comment-list-wrap">
+                    <div class="comment-list" id="comment-list"></div>
+                    <div class="comment-more"><span>向下滑动查看更多留言</span><i class="fas fa-chevron-down"></i></div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- ============ 页脚 ============ -->
+    <footer class="site-footer">
+        <div class="container">
+            <p>© 2026 9.1漫画 版权所有 · 免责声明：本站仅供技术交流学习，请勿用于非法用途。</p>
+            <p>部分资源来源于网络，版权归原作者所有。如有异议请联系我们处理。</p>
+            <p><a href="#">隐私政策</a> · <a href="#">服务条款</a> · <a href="#">联系我们</a></p>
+        </div>
+    </footer>
+    <!-- ============ JavaScript交互 ============ -->
+    <script>
+        // ---------- 粒子背景 ----------
+        (function() {
+            const canvas = document.getElementById('particle-canvas');
+            const ctx = canvas.getContext('2d');
+            let w = canvas.width = window.innerWidth;
+            let h = canvas.height = window.innerHeight;
+            const particles = [];
+            const colors = ['#f59e0b', '#fbbf24', '#3b82f6', '#ffffff', '#f59e0b'];
+            const count = Math.min(60, Math.floor(w * h / 20000));
+            for (let i = 0; i < count; i++) {
+                particles.push({
+                    x: Math.random() * w,
+                    y: Math.random() * h,
+                    r: Math.random() * 2 + 0.5,
+                    vx: (Math.random() - 0.5) * 0.3,
+                    vy: (Math.random() - 0.5) * 0.3,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    alpha: Math.random() * 0.6 + 0.2
+                });
+            }
+            function draw() {
+                ctx.clearRect(0, 0, w, h);
+                particles.forEach(p => {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    if (p.x < 0) p.x = w;
+                    if (p.x > w) p.x = 0;
+                    if (p.y < 0) p.y = h;
+                    if (p.y > h) p.y = 0;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fillStyle = p.color;
+                    ctx.globalAlpha = p.alpha;
+                    ctx.fill();
+                    ctx.globalAlpha = 1;
+                });
+                requestAnimationFrame(draw);
+            }
+            draw();
+            window.addEventListener('resize', () => {
+                w = canvas.width = window.innerWidth;
+                h = canvas.height = window.innerHeight;
+            });
+        })();
+        // ---------- FAQ手风琴 ----------
+        const faqItems = document.querySelectorAll('.faq-item');
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq-question');
+            question.addEventListener('click', () => {
+                const isActive = item.classList.contains('active');
+                faqItems.forEach(i => {
+                    i.classList.remove('active');
+                    i.querySelector('.faq-answer').style.maxHeight = '0';
+                });
+                if (!isActive) {
+                    item.classList.add('active');
+                    const answer = item.querySelector('.faq-answer');
+                    answer.style.maxHeight = answer.scrollHeight + 'px';
+                }
+            });
+        });
+        // 默认展开第一条
+        const firstFaq = document.querySelector('.faq-item.active');
+        if (firstFaq) {
+            const ans = firstFaq.querySelector('.faq-answer');
+            ans.style.maxHeight = ans.scrollHeight + 'px';
+        }
+        // ---------- 评论动态生成 ----------
+        const comments = [
+            { user: '追剧小狂魔', time: '2026-03-15 14:32', tag: '热议', avatar: '#f59e0b', content: '9.1漫画的解析速度真的快，昨晚刚更新的剧集今早就能搜到！', likes: 328, replies: 12 },
+            { user: '清风不识字', time: '2026-03-15 13:20', tag: '理性', avatar: '#3b82f6', content: '用了半年了，整体很稳定，解析成功率确实比之前用的工具高很多。', likes: 215, replies: 8 },
+            { user: '影视爱好者', time: '2026-03-15 11:45', tag: '好评', avatar: '#10b981', content: '云同步功能简直是跨设备党的福音，手机和电脑之间无缝切换。', likes: 189, replies: 5 },
+            { user: '深夜观影人', time: '2026-03-15 10:02', tag: '热门', avatar: '#8b5cf6', content: '8K视频下载实测速度惊人，峰值能跑到30MB/s，太给力了！', likes: 456, replies: 23 },
+            { user: '资源猎手', time: '2026-03-14 23:18', tag: '观点', avatar: '#ef4444', content: '资源库更新非常及时，一些小众纪录片也能找到，感动。', likes: 267, replies: 9 },
+            { user: '速度与激情', time: '2026-03-14 22:40', tag: '热议', avatar: '#f97316', content: '建议增加更多自定义加速选项，目前默认设置已经很不错了。', likes: 134, replies: 6 },
+            { user: '云上漫游者', time: '2026-03-14 21:05', tag: '精彩', avatar: '#06b6d4', content: '用了9.1漫画之后，再也没用过其他下载软件，界面干净无广告。', likes: 342, replies: 11 },
+            { user: '数码老司机', time: '2026-03-14 19:33', tag: '理性', avatar: '#6366f1', content: '加密传输这点做得很好，对比过其他工具，9.1漫画的安全系数最高。', likes: 198, replies: 7 },
+            { user: '剧荒拯救者', time: '2026-03-14 18:22', tag: '讨论', avatar: '#84cc16', content: '上周用它补完了三部老番，画质都很高，值得点赞。', likes: 254, replies: 10 },
+            { user: '超级奶爸', time: '2026-03-14 16:47', tag: '好评', avatar: '#d946ef', content: '给孩子下载学习资料特别方便，资源分类很清晰。', likes: 176, replies: 4 },
+            { user: '独立测评人', time: '2026-03-14 15:30', tag: '观点', avatar: '#14b8a6', content: '从技术角度讲，DHT+PEX的混合算法确实领先于同类产品。', likes: 421, replies: 19 },
+            { user: '港片收藏家', time: '2026-03-14 14:12', tag: '热议', avatar: '#f59e0b', content: '老港片资源超全！很多绝版片源都能搜到，太珍贵了。', likes: 389, replies: 15 },
+            { user: '韩剧迷妹', time: '2026-03-14 12:55', tag: '催更', avatar: '#ec4899', content: '希望尽快上线自动追剧功能，定时下载最新集数。', likes: 203, replies: 8 },
+            { user: '动作片达人', time: '2026-03-14 11:08', tag: '讨论', avatar: '#8d5524', content: '零延迟解析确实牛，点了就动，不拖泥带水。', likes: 167, replies: 3 },
+            { user: '科幻迷', time: '2026-03-14 09:41', tag: '精彩', avatar: '#4f46e5', content: '9.1漫画的AI推荐太懂我了，推荐的科幻片都很对我的胃口。', likes: 289, replies: 13 },
+            { user: '纪录片爱好者', time: '2026-03-13 22:16', tag: '理性', avatar: '#0ea5e9', content: '纪录片资源库丰富到让我惊喜，BBC自然纪录全集都有。', likes: 233, replies: 6 },
+            { user: '大学生小王', time: '2026-03-13 20:04', tag: '好评', avatar: '#a855f7', content: '在宿舍用校园网下载速度也很快，感谢9.1漫画！', likes: 312, replies: 17 },
+            { user: '家庭影院控', time: '2026-03-13 18:30', tag: '讨论', avatar: '#22c55e', content: '配合客厅电视使用，效果一流，大屏看片神器。', likes: 198, replies: 9 },
+            { user: '字幕组组长', time: '2026-03-13 16:22', tag: '观点', avatar: '#f43f5e', content: '外挂字幕识别很准，双语字幕自动匹配，便利性满分。', likes: 276, replies: 14 },
+            { user: '夜猫子观众', time: '2026-03-13 14:48', tag: '热议', avatar: '#eab308', content: '凌晨三点下载速度依然稳定，没有出现掉速情况。', likes: 154, replies: 5 },
+            { user: '理性评论员', time: '2026-03-13 13:12', tag: '理性', avatar: '#64748b', content: '比较了五六款同类软件，9.1漫画的综合体验最好，没有之一。', likes: 367, replies: 21 },
+            { user: '美剧深度迷', time: '2026-03-13 11:30', tag: '热议', avatar: '#3b82f6', content: '热门美剧更新当天就能搜到，字幕还是中英文双语的。', likes: 412, replies: 28 },
+            { user: '动漫粉', time: '2026-03-13 10:22', tag: '催更', avatar: '#06b6d4', content: '希望多收录一些冷门番剧，很多经典老番找不到高清源。', likes: 121, replies: 4 },
+            { user: '视频剪辑师', time: '2026-03-12 23:40', tag: '好评', avatar: '#8b5cf6', content: '素材下载无压缩，原始画质完美保留，剪辑工作好帮手。', likes: 201, replies: 7 },
+            { user: '追剧小达人', time: '2026-03-12 21:15', tag: '热门', avatar: '#f59e0b', content: '9.1漫画的搜索联想功能很实用，打错字也能找到想要的。', likes: 188, replies: 6 },
+            { user: '电影百晓生', time: '2026-03-12 19:50', tag: '观点', avatar: '#10b981', content: '从2000年老片到最新院线，资源跨度大且更新及时。', likes: 244, replies: 12 },
+            { user: '技术宅阿伟', time: '2026-03-12 18:05', tag: '讨论', avatar: '#4f46e5', content: '端口设置很灵活，可以有效避开运营商限制。', likes: 135, replies: 5 },
+            { user: '追剧考古队', time: '2026-03-12 16:38', tag: '精彩', avatar: '#d946ef', content: '找到一部绝版老剧的1080p修复版，眼泪都要下来了。', likes: 402, replies: 25 },
+            { user: '极客玩家', time: '2026-03-12 14:44', tag: '理性', avatar: '#0ea5e9', content: '系统占用率很低，挂在后台下载完全不占用资源。', likes: 167, replies: 8 },
+            { user: '资深影院发烧友', time: '2026-03-12 13:30', tag: '好评', avatar: '#f43f5e', content: '电影收藏管理功能也很完善，按导演、年份分类很贴心。', likes: 223, replies: 11 },
+            { user: '综艺追更人', time: '2026-03-11 22:20', tag: '催更', avatar: '#eab308', content: '最新一期综艺早上播出，中午9.1漫画就能搜到了，神速！', likes: 278, replies: 9 },
+            { user: '新手上路', time: '2026-03-11 20:34', tag: '讨论', avatar: '#22c55e', content: '刚开始用，发现界面很友好，不需要学习成本。', likes: 92, replies: 3 },
+            { user: '经典剧迷', time: '2026-03-11 19:08', tag: '热议', avatar: '#6366f1', content: '好多童年记忆中的电视剧都能找到高清修复版，太棒了！', likes: 334, replies: 18 },
+            { user: '海外华人观众', time: '2026-03-11 17:22', tag: '好评', avatar: '#a855f7', content: '在国外也能高速访问和下载，和国内速度一样快。', likes: 189, replies: 7 },
+            { user: '专业影评人', time: '2026-03-11 16:15', tag: '观点', avatar: '#8d5524', content: '下载的蓝光原盘画质极佳，色彩空间保留完整。', likes: 245, replies: 10 },
+            { user: '剧集收集控', time: '2026-03-11 14:55', tag: '讨论', avatar: '#f97316', content: '目前的收藏夹已经存了三百多部剧，9.1漫画就是我的片库。', likes: 178, replies: 8 },
+            { user: '周末电影家', time: '2026-03-11 13:10', tag: '热议', avatar: '#06b6d4', content: '每周五晚上用9.1漫画下载新片成了固定仪式感。', likes: 156, replies: 5 },
+            { user: '计算机学生', time: '2026-03-10 22:45', tag: '理性', avatar: '#3b82f6', content: '研究过9.1漫画的实现原理，技术方案选型很成熟，值得学习。', likes: 265, replies: 13 },
+            { user: '家庭主妇', time: '2026-03-10 20:30', tag: '好评', avatar: '#10b981', content: '给孩子下载纪录片很方便，操作简单不复杂。', likes: 143, replies: 4 },
+            { user: '环球旅行者', time: '2026-03-10 18:48', tag: '讨论', avatar: '#14b8a6', content: '在酒店、机场各种网络环境下都试过，9.1漫画都能稳定下载。', likes: 201, replies: 9 },
+            { user: '爱奇艺会员用户', time: '2026-03-10 16:33', tag: '热议', avatar: '#ec4899', content: '自从用了9.1漫画，视频网站的会员都不太需要续费了。', likes: 523, replies: 44 },
+            { user: '晒剧狂人', time: '2026-03-10 14:20', tag: '热门', avatar: '#8b5cf6', content: '热搜剧集中午上线下午下载完，速度真的无敌。', likes: 289, replies: 15 },
+            { user: '老电影爱好者', time: '2026-03-10 12:45', tag: '精彩', avatar: '#f59e0b', content: '很多黑白老电影的修复版都能找到，珍贵资源保存到位。', likes: 367, replies: 21 },
+            { user: '电影质量控', time: '2026-03-09 23:10', tag: '观点', avatar: '#4f46e5', content: '音轨兼容性很好，DTS和杜比音效都能正常播放。', likes: 132, replies: 4 },
+            { user: '试用官小马', time: '2026-03-09 21:26', tag: '好评', avatar: '#0ea5e9', content: '新版本稳定性强了不少，几乎没有闪退的情况发生。', likes: 174, replies: 6 },
+            { user: '资深大片迷', time: '2026-03-09 19:40', tag: '讨论', avatar: '#22c55e', content: '配合投影仪使用，下载4K原盘太爽了，影院级享受。', likes: 298, replies: 16 },
+            { user: '资源搬运工', time: '2026-03-09 17:55', tag: '理性', avatar: '#6366f1', content: '批量下载功能效率很高，一次挂十来个任务毫无压力。', likes: 187, replies: 7 },
+            { user: '深夜电台听众', time: '2026-03-09 16:02', tag: '热议', avatar: '#f43f5e', content: '9.1漫画陪我度过了无数个夜晚，好用没话说。', likes: 159, replies: 3 },
+            { user: '安卓机友', time: '2026-03-09 14:18', tag: '观点', avatar: '#84cc16', content: '手机版适配得很好，跟电脑版体验差不多，好评。', likes: 142, replies: 5 }
+        ];
+        const commentList = document.getElementById('comment-list');
+        // 时间排序（最新的在前）
+        comments.sort((a, b) => new Date(b.time) - new Date(a.time));
+        comments.forEach((item, index) => {
+            const div = document.createElement('div');
+            div.className = 'comment-item';
+            // 头像颜色从对象中取
+            const avatarBg = item.avatar;
+            // 生成浅色文字
+            const initials = item.user.substring(0, 1);
+            div.innerHTML = `
+                <div class="comment-head">
+                    <div class="comment-avatar" style="background:${avatarBg};">${initials}</div>
+                    <div class="comment-user">${item.user}</div>
+                    <div class="comment-time">${item.time}</div>
+                </div>
+                <span class="comment-tag"><i class="fas fa-tag"></i>${item.tag}</span>
+                <div class="comment-content">${item.content}</div>
+                <div class="comment-actions">
+                    <span class="action"><i class="fas fa-comment"></i>回复</span>
+                    <span class="action"><i class="fas fa-thumbs-up"></i>${item.likes}</span>
+                    <span class="action"><i class="fas fa-comments"></i>${item.replies}</span>
+                </div>
+            `;
+            commentList.appendChild(div);
+        });
+    </script>
+    <!-- ============ 结构化数据JSON-LD ============ -->
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [
+                { "@type": "Question", "name": "9.1漫画如何解析磁力链接？", "acceptedAnswer": { "@type": "Answer",
+                        "text": "9.1漫画采用DHT+PEX混合算法，支持多种链接格式，解析成功率99.2%，平均耗时0.3秒。" } },
+                { "@type": "Question", "name": "9.1漫画支持哪些平台？", "acceptedAnswer": { "@type": "Answer",
+                        "text": "支持Windows、macOS、Android、iOS四大平台，数据云端同步。" } },
+                { "@type": "Question", "name": "9.1漫画的资源索引库如何更新？", "acceptedAnswer": { "@type": "Answer",
+                        "text": "每日增量更新，分布式爬虫抓取，总量超2亿条，热门资源优先入库。" } },
+                { "@type": "Question", "name": "9.1漫画如何保障下载安全？", "acceptedAnswer": { "@type": "Answer",
+                        "text": "安全引擎扫描、防火墙拦截、类型白名单校验、加密传输，病毒库2小时升级。" } },
+                { "@type": "Question", "name": "9.1漫画下载失败怎么办？", "acceptedAnswer": { "@type": "Answer",
+                        "text": "检查网络、切换协议、调整端口、关闭杀毒监控，或向官方社区提交工单。" } },
+                { "@type": "Question", "name": "9.1漫画与传统BT工具有什么区别？", "acceptedAnswer": { "@type": "Answer",
+                        "text": "无需种子文件、内置搜索、速度提升200%、云同步、AI推荐。" } }
+            ]
+        }
+    </script>
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "VideoObject",
+            "name": "9.1漫画从入门到精通",
+            "description": "30分钟完整掌握9.1漫画核心功能",
+            "thumbnailUrl": "https://www.cilibao.com/thumbnails/video1.jpg",
+            "uploadDate": "2026-01-15",
+            "duration": "PT28M30S",
+            "publisher": { "@type": "Organization", "name": "9.1漫画" }
+        }
+    </script>
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "Article",
+            "headline": "9.1漫画发布全新智能解析内核",
+            "datePublished": "2026-03-15",
+            "author": { "@type": "Organization", "name": "9.1漫画官方" },
+            "publisher": { "@type": "Organization", "name": "9.1漫画" },
+            "mainEntityOfPage": "https://www.cilibao.com/news/2026-03-15"
+        }
+    </script>
+</body>
+</html>
